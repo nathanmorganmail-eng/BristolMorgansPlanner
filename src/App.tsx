@@ -22,6 +22,9 @@ import {
   type Birthday,
 } from './api';
 import { FIXTURES, fixtureKey, shortTitle } from './iceFixtures';
+import { SPORT_FIXTURES, SPORT_SHORT, type SportTeam } from './sportsFixtures';
+import { CONCERTS } from './concerts';
+import { SportsMenu } from './SportsMenu';
 import { useTheme } from './theme';
 import type { Category } from './categories';
 import type { Event, SchoolHoliday } from './types';
@@ -42,6 +45,23 @@ export default function App() {
   const [schoolHolidays, setSchoolHolidays] = useState<SchoolHoliday[]>([]);
   const [birthdays, setBirthdays] = useState<Birthday[]>([]);
   const [going, setGoing] = useState<Set<string>>(new Set());
+  const [sports, setSports] = useState<Set<SportTeam>>(() => {
+    try {
+      const raw = localStorage.getItem('wk_sports');
+      if (raw) return new Set(JSON.parse(raw));
+    } catch { /* ignore */ }
+    return new Set();
+  });
+
+  const toggleSport = (t: SportTeam) => {
+    setSports((prev) => {
+      const next = new Set(prev);
+      if (next.has(t)) next.delete(t);
+      else next.add(t);
+      try { localStorage.setItem('wk_sports', JSON.stringify([...next])); } catch { /* ignore */ }
+      return next;
+    });
+  };
   const [modalDate, setModalDate] = useState<string | null>(null);
   const [editingEvent, setEditingEvent] = useState<Event | null>(null);
   const [viewEvent, setViewEvent] = useState<Event | null>(null);
@@ -101,9 +121,19 @@ export default function App() {
     }));
   }, [going]);
 
+  const sportEvents: Event[] = useMemo(() => {
+    return SPORT_FIXTURES.filter((f) => sports.has(f.team)).map((f) => ({
+      id: `sport-${f.team}-${f.date}-${f.vs}`,
+      date: f.date,
+      title: `${SPORT_SHORT[f.team]} v ${f.vs}`,
+      category: 'Interest',
+      time: f.time,
+    }));
+  }, [sports]);
+
   const allEvents = useMemo(
-    () => [...events, ...birthdayEvents, ...iceEvents],
-    [events, birthdayEvents, iceEvents],
+    () => [...events, ...birthdayEvents, ...iceEvents, ...sportEvents, ...CONCERTS],
+    [events, birthdayEvents, iceEvents, sportEvents],
   );
   const visibleEvents = filter.size === 0 ? allEvents : allEvents.filter((e) => filter.has(e.category));
   const visibleHolidays = showSchoolHolidays ? schoolHolidays : [];
@@ -177,8 +207,13 @@ export default function App() {
   };
 
   const onEventClick = (id: string) => {
-    // Birthdays and ice fixtures are synthetic; not real events.
-    if (id.startsWith('bday-') || id.startsWith('ice-')) return;
+    // Synthetic events (birthdays, ice, sports, concerts) aren't editable.
+    if (
+      id.startsWith('bday-') ||
+      id.startsWith('ice-') ||
+      id.startsWith('sport-') ||
+      id.startsWith('concert-')
+    ) return;
     const ev = events.find((x) => x.id === id);
     if (ev) setViewEvent(ev);
   };
@@ -227,6 +262,7 @@ export default function App() {
             </button>
             <NavButton active={page === 'ice'} onClick={() => goto('ice')} label="Ice" />
             <NavButton active={page === 'bday'} onClick={() => goto('bday')} label="Bday" />
+            {page === 'calendar' && <SportsMenu selected={sports} onToggle={toggleSport} />}
           </div>
           {page === 'calendar' && (
             <div className="hidden md:block flex-1 px-4">

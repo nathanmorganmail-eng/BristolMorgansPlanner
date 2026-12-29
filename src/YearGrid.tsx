@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { categoryColours } from './categories';
-import { rollingQuarters, currentQuarterStart, ymd, addDays, monthName, isInRange, weekdaysBefore, weekdayPrefix } from './dateUtils';
+import { rollingQuarters, currentMonthStart, ymd, addDays, monthName, isInRange, weekdaysBefore, weekdayPrefix } from './dateUtils';
 import { expandEvents, groupByDate } from './expand';
 import type { DisplayEvent, Event, SchoolHoliday } from './types';
 import type { Theme } from './theme';
@@ -16,10 +17,32 @@ interface RenderEvent extends DisplayEvent {
   prefix?: string; // M/T/W/Th/F if a weekday rolled into this weekend
 }
 
+const START_KEY = 'wk_grid_start';
+
 export function YearGrid({ events, schoolHolidays, theme, onAddClick, onEventClick }: Props) {
   const colours = categoryColours(theme);
-  const qStart = currentQuarterStart();
-  const quarters = rollingQuarters(qStart);
+
+  const [startMonth, setStartMonth] = useState<string>(() => {
+    try {
+      const saved = localStorage.getItem(START_KEY);
+      if (saved && /^\d{4}-\d{2}$/.test(saved)) return saved;
+    } catch { /* localStorage disabled */ }
+    const d = currentMonthStart();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  });
+
+  const setStart = (ym: string) => {
+    setStartMonth(ym);
+    try { localStorage.setItem(START_KEY, ym); } catch { /* ignore */ }
+  };
+
+  const resetStart = () => {
+    const d = currentMonthStart();
+    setStart(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`);
+  };
+
+  const [sy, sm] = startMonth.split('-').map(Number);
+  const quarters = rollingQuarters(new Date(sy, sm - 1, 1));
 
   const byDate = groupByDate(expandEvents(events));
 
@@ -39,7 +62,27 @@ export function YearGrid({ events, schoolHolidays, theme, onAddClick, onEventCli
   const isSchoolHoliday = (d: string) => schoolHolidays.some((h) => isInRange(d, h.start, h.end));
 
   return (
-    <div className="hidden md:grid grid-cols-4 gap-3 p-3 text-[11px] leading-tight">
+    <div className="hidden md:block">
+      <div className="flex items-center gap-2 px-3 pt-3 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+        <label htmlFor="grid-start" className="font-semibold uppercase tracking-wide">Start month</label>
+        <input
+          id="grid-start"
+          type="month"
+          value={startMonth}
+          onChange={(e) => setStart(e.target.value)}
+          className="px-2 py-0.5 rounded text-[11px]"
+          style={{ background: 'var(--surface-2)', color: 'var(--text)', border: '1px solid var(--border)' }}
+        />
+        <button
+          type="button"
+          onClick={resetStart}
+          className="text-[11px] underline"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          Reset to this month
+        </button>
+      </div>
+      <div className="grid grid-cols-4 gap-3 p-3 text-[11px] leading-tight">
       {quarters.map((quarter, qi) => (
         <div
           key={qi}
@@ -120,6 +163,7 @@ export function YearGrid({ events, schoolHolidays, theme, onAddClick, onEventCli
           })}
         </div>
       ))}
+      </div>
     </div>
   );
 }
