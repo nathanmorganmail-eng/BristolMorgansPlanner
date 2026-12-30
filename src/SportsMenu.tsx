@@ -58,7 +58,7 @@ export function SportsMenu({ selected, onToggle }: Props) {
             );
           })}
           <div className="px-3 py-1 text-[10px]" style={{ color: 'var(--text-muted)' }}>
-            Shows home games as Interest events
+            Shows games as Interest events
           </div>
         </div>
       )}

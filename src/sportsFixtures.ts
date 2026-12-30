@@ -83,7 +83,10 @@ export const SPORT_FIXTURES: SportFixture[] = [
   { date: '2027-03-13', team: 'Pitbulls', vs: 'Leeds Knights',          time: '19:00' },
   { date: '2027-03-20', team: 'Pitbulls', vs: 'Milton Keynes Lightning', time: '19:00' },
 
-  // Wales 6N — 2027 Championship home games at Principality Stadium, Cardiff.
-  { date: '2027-02-20', team: 'Wales6N', vs: 'Ireland', time: '14:10' },
-  { date: '2027-03-06', team: 'Wales6N', vs: 'England', time: '16:40' },
+  // Wales 6N — all 2027 Championship games; away ones carry a trailing "A".
+  { date: '2027-02-06', team: 'Wales6N', vs: 'France A',   time: '16:40' },
+  { date: '2027-02-13', team: 'Wales6N', vs: 'Scotland A', time: '16:40' },
+  { date: '2027-02-20', team: 'Wales6N', vs: 'Ireland',    time: '14:10' },
+  { date: '2027-03-06', team: 'Wales6N', vs: 'England',    time: '16:40' },
+  { date: '2027-03-13', team: 'Wales6N', vs: 'Italy A',    time: '14:10' },
 ];
