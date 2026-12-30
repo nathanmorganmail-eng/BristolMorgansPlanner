@@ -51,8 +51,24 @@ export const SPORT_FIXTURES: SportFixture[] = [
   { date: '2026-12-23', team: 'Devils', vs: 'Stars',    time: '18:00' },
   { date: '2026-12-27', team: 'Devils', vs: 'Blaze',    time: '17:00' },
 
-  // Pitbulls — official fixtures page 404s; homepage listed one upcoming game.
-  { date: '2027-01-01', team: 'Pitbulls', vs: 'Swindon Wildcats', time: '19:30' },
+  // Pitbulls — 2026-27 NIHL home fixtures.
+  { date: '2026-12-05', team: 'Pitbulls', vs: 'Hull Seahawks',          time: '19:00' },
+  { date: '2026-12-13', team: 'Pitbulls', vs: 'Milton Keynes Lightning', time: '17:00' },
+  { date: '2026-12-19', team: 'Pitbulls', vs: 'Basingstoke Bison',      time: '19:00' },
+  { date: '2026-12-27', team: 'Pitbulls', vs: 'Romford Raiders',        time: '17:00' },
+  { date: '2027-01-01', team: 'Pitbulls', vs: 'Swindon Wildcats',       time: '19:30' },
+  { date: '2027-01-09', team: 'Pitbulls', vs: 'Sheffield Steeldogs',    time: '19:00' },
+  { date: '2027-01-16', team: 'Pitbulls', vs: 'Peterborough Phantoms',  time: '19:00' },
+  { date: '2027-01-24', team: 'Pitbulls', vs: 'Solway IHC',             time: '17:00' },
+  { date: '2027-01-30', team: 'Pitbulls', vs: 'Hull Seahawks',          time: '19:00' },
+  { date: '2027-02-06', team: 'Pitbulls', vs: 'Telford Tigers',         time: '19:00' },
+  { date: '2027-02-13', team: 'Pitbulls', vs: 'Peterborough Phantoms',  time: '19:00' },
+  { date: '2027-02-18', team: 'Pitbulls', vs: 'Swindon Wildcats',       time: '19:30' },
+  { date: '2027-02-20', team: 'Pitbulls', vs: 'Romford Raiders',        time: '19:00' },
+  { date: '2027-02-27', team: 'Pitbulls', vs: 'Solway IHC',             time: '19:00' },
+  { date: '2027-03-07', team: 'Pitbulls', vs: 'Basingstoke Bison',      time: '17:00' },
+  { date: '2027-03-13', team: 'Pitbulls', vs: 'Leeds Knights',          time: '19:00' },
+  { date: '2027-03-20', team: 'Pitbulls', vs: 'Milton Keynes Lightning', time: '19:00' },
 
   // Wales 6N — 2027 Championship home games at Principality Stadium, Cardiff.
   { date: '2027-02-20', team: 'Wales6N', vs: 'Ireland', time: '14:10' },
