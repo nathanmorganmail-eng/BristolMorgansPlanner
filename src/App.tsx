@@ -23,7 +23,6 @@ import {
 } from './api';
 import { FIXTURES, fixtureKey, shortTitle } from './iceFixtures';
 import { SPORT_FIXTURES, SPORT_SHORT, type SportTeam } from './sportsFixtures';
-import { CONCERTS } from './concerts';
 import { SportsMenu } from './SportsMenu';
 import { useTheme } from './theme';
 import type { Category } from './categories';
@@ -132,7 +131,7 @@ export default function App() {
   }, [sports]);
 
   const allEvents = useMemo(
-    () => [...events, ...birthdayEvents, ...iceEvents, ...sportEvents, ...CONCERTS],
+    () => [...events, ...birthdayEvents, ...iceEvents, ...sportEvents],
     [events, birthdayEvents, iceEvents, sportEvents],
   );
   const visibleEvents = filter.size === 0 ? allEvents : allEvents.filter((e) => filter.has(e.category));
@@ -211,8 +210,7 @@ export default function App() {
     if (
       id.startsWith('bday-') ||
       id.startsWith('ice-') ||
-      id.startsWith('sport-') ||
-      id.startsWith('concert-')
+      id.startsWith('sport-')
     ) return;
     const ev = events.find((x) => x.id === id);
     if (ev) setViewEvent(ev);
