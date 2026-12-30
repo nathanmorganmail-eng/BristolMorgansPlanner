@@ -54,5 +54,7 @@ export const SPORT_FIXTURES: SportFixture[] = [
   // Pitbulls — official fixtures page 404s; homepage listed one upcoming game.
   { date: '2027-01-01', team: 'Pitbulls', vs: 'Swindon Wildcats', time: '19:30' },
 
-  // Wales 6N — fixtures URLs 404'd; 2027 Six Nations dates still to be added.
+  // Wales 6N — 2027 Championship home games at Principality Stadium, Cardiff.
+  { date: '2027-02-20', team: 'Wales6N', vs: 'Ireland', time: '14:10' },
+  { date: '2027-03-06', team: 'Wales6N', vs: 'England', time: '16:40' },
 ];
