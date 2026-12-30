@@ -35,6 +35,24 @@ export interface SportFixture {
 }
 
 export const SPORT_FIXTURES: SportFixture[] = [
-  // Example shape — delete and replace with real fixtures.
-  // { date: '2027-02-07', team: 'Wales6N', vs: 'Ireland', time: '14:15' },
+  // Bears — from bristolbearsrugby.com match-centre (visible range: Dec 26 – Mar 27;
+  // April onward hidden behind a "Load more" and needs adding later).
+  { date: '2026-12-12', team: 'Bears', vs: 'Munster',        time: '20:00' },
+  { date: '2026-12-20', team: 'Bears', vs: 'Harlequins',     time: '15:00' },
+  { date: '2026-12-26', team: 'Bears', vs: 'Newcastle',      time: '15:05' },
+  { date: '2027-01-16', team: 'Bears', vs: 'Bordeaux-Begles', time: '15:15' },
+  { date: '2027-01-30', team: 'Bears', vs: 'Sale',           time: '15:00' },
+  { date: '2027-02-19', team: 'Bears', vs: 'Exeter',         time: '19:45' },
+  { date: '2027-03-20', team: 'Bears', vs: 'Sale',           time: '15:00' },
+
+  // Devils — eliteleague.co.uk showed only early Dec 2026 (all now played).
+  { date: '2026-12-05', team: 'Devils', vs: 'Blaze',    time: '19:00' },
+  { date: '2026-12-18', team: 'Devils', vs: 'Steelers', time: '19:00' },
+  { date: '2026-12-23', team: 'Devils', vs: 'Stars',    time: '18:00' },
+  { date: '2026-12-27', team: 'Devils', vs: 'Blaze',    time: '17:00' },
+
+  // Pitbulls — official fixtures page 404s; homepage listed one upcoming game.
+  { date: '2027-01-01', team: 'Pitbulls', vs: 'Swindon Wildcats', time: '19:30' },
+
+  // Wales 6N — fixtures URLs 404'd; 2027 Six Nations dates still to be added.
 ];
