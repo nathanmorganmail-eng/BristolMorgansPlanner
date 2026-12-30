@@ -45,11 +45,24 @@ export const SPORT_FIXTURES: SportFixture[] = [
   { date: '2027-02-19', team: 'Bears', vs: 'Exeter',         time: '19:45' },
   { date: '2027-03-20', team: 'Bears', vs: 'Sale',           time: '15:00' },
 
-  // Devils — eliteleague.co.uk showed only early Dec 2026 (all now played).
+  // Devils — Dec 26 from eliteleague.co.uk; Jan 27 onward from cardiffdevils.com/fixtures (Home filter).
   { date: '2026-12-05', team: 'Devils', vs: 'Blaze',    time: '19:00' },
   { date: '2026-12-18', team: 'Devils', vs: 'Steelers', time: '19:00' },
   { date: '2026-12-23', team: 'Devils', vs: 'Stars',    time: '18:00' },
   { date: '2026-12-27', team: 'Devils', vs: 'Blaze',    time: '17:00' },
+  { date: '2027-01-01', team: 'Devils', vs: 'Flames',   time: '16:00' },
+  { date: '2027-01-09', team: 'Devils', vs: 'Panthers', time: '19:00' },
+  { date: '2027-01-23', team: 'Devils', vs: 'Clan',     time: '19:00' },
+  { date: '2027-01-30', team: 'Devils', vs: 'Flames',   time: '19:00' },
+  { date: '2027-01-31', team: 'Devils', vs: 'Giants',   time: '17:00' },
+  { date: '2027-02-03', team: 'Devils', vs: 'Steelers (Cup)', time: '19:00' },
+  { date: '2027-02-06', team: 'Devils', vs: 'Steelers', time: '19:00' },
+  { date: '2027-02-13', team: 'Devils', vs: 'Flyers',   time: '19:00' },
+  { date: '2027-02-21', team: 'Devils', vs: 'Storm',    time: '17:00' },
+  { date: '2027-03-06', team: 'Devils', vs: 'Steelers', time: '19:00' },
+  { date: '2027-03-12', team: 'Devils', vs: 'Flyers',   time: '19:00' },
+  { date: '2027-03-26', team: 'Devils', vs: 'Blaze',    time: '19:00' },
+  { date: '2027-04-03', team: 'Devils', vs: 'Panthers', time: '19:00' },
 
   // Pitbulls — 2026-27 NIHL home fixtures.
   { date: '2026-12-05', team: 'Pitbulls', vs: 'Hull Seahawks',          time: '19:00' },
